@@ -1,4 +1,4 @@
-﻿---
+---
 name: baoyu-diagram
 description: 专业深色SVG图表生成。触发：画架构图、流程图、时序图、思维导图、diagram、flowchart、sequence diagram、draw me、画个图、可视化。支持架构图/流程图/时序图/思维导图/时间线/概念图。
 version: 1.117.3
@@ -279,3 +279,26 @@ Options:
 - 本skill为**工具/格式型**，接收上游内容skill的输出，处理后交付下游发布或存储
 - 上游skill参考：article-writing / content-engine / khazix-writer / ljg-*
 - 路由表：`D:\KnowledgeBase\_content-system\01-规则层\skill-routing.md`
+---
+
+## 失败模式与兜底
+
+| 失败模式 | 原因 | 兜底动作 |
+|---------|------|---------|
+| 输出质量不达标 | 跳过关键处理步骤 | 回验证清单逐条重做 |
+| 输出格式不符合预期 | 未遵循输出模板 | 对照本skill输出格式规范修改 |
+| 对边界外请求未拒绝 | 触发条件判断失误 | 检查不适用场景，路由到正确skill |
+
+## G1-G6 收费产品门禁
+
+| 门禁 | 要求 | 状态 |
+|------|------|------|
+| G1 大小 | ≤10KB目标(超标需R2压缩) | ⚠️ |
+| G2 触发层 | ≥5触发词/不适用场景/边界 | ✅ |
+| G3 可执行 | 核心流程可执行 | ✅ |
+| G4 验证 | 有验证清单 | ✅ |
+| G5 失败兜底 | ≥3失败模式 | ✅ |
+| G6 安全 | 无硬编码凭据 | ✅ |
+
+---
+*version: 1.1.0 | optimized: 2026-06-08 | methodology: SkillOpt R1 | model: DeepSeek v4 Pro*
